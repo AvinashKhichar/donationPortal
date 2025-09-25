@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/introduction">
+
+    <fragment
+        android:id="@+id/introduction"
+        android:name="com.surplusfood.Introduction"
+        android:label="Introduction"
+        tools:layout="@layout/introduction">
+        <action
+            android:id="@+id/action_introduction_to_accountOption"
+            app:destination="@id/accountOption" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/accountOption"
+        android:name="com.surplusfood.AccountOption"
+        android:label="AccountOption"
+        tools:layout="@layout/fragment_account_options">
+        <action
+            android:id="@+id/action_accountOption_to_login"
+            app:destination="@id/loginFragment" />
+        <action
+            android:id="@+id/action_accountOption_to_register"
+            app:destination="@id/registerFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.surplusfood.LoginFragment"
+        android:label="LoginFragment"
+        tools:layout="@layout/login" />
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.surplusfood.RegisterFragment"
+        android:label="RegisterFragment"
+        tools:layout="@layout/register">
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/accountOption"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+</navigation>

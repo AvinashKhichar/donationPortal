@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/auth_navigation"
+    app:startDestination="@id/introduction">
+    <fragment
+        android:id="@+id/accountOption"
+        android:name="com.surplusfood.AccountOption"
+        android:label="AccountOption"
+        tools:layout="@layout/fragment_account_options">
+        <action
+            android:id="@+id/action_accountOption_to_register"
+            app:destination="@id/register" />
+        <action
+            android:id="@+id/action_accountOption_to_login"
+            app:destination="@id/login" />
+    </fragment>
+    <fragment
+        android:id="@+id/introduction"
+        android:name="com.surplusfood.Introduction"
+        android:label="Introduction"
+        tools:layout="@layout/introduction">
+        <action
+            android:id="@+id/action_introduction_to_accountOption"
+            app:destination="@id/accountOption" />
+    </fragment>
+    <activity
+        android:id="@+id/register"
+        android:name="com.surplusfood.Register"
+        android:label="Register"
+        tools:layout="@layout/register"/>
+    <activity
+        android:id="@+id/login"
+        android:name="com.surplusfood.Login"
+        android:label="Login"
+        tools:layout="@layout/login"/>
+</navigation>
